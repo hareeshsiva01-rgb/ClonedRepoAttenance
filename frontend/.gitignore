@@ -1,0 +1,12 @@
+target/
+*.log
+*.jar
+*.war
+*.zip
+*.sql
+*.mp4
+*.exe
+*.class
+.idea/
+.vscode/
+node_modules/

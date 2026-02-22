@@ -1,0 +1,181 @@
+version: "3.9"
+
+# ============================================================
+# Presentia - Full Stack Application Docker Compose
+# ============================================================
+# Services:
+#   frontend   → React app served via Nginx     (port 3000)
+#   backend    → Spring Boot microservices       (ports 8080-8085)
+#   database   → MongoDB                        (port 27017)
+# ============================================================
+# Run:  docker-compose up -d
+# Stop: docker-compose down
+# ============================================================
+
+services:
+
+  # ── DATABASE ──────────────────────────────────────────────
+  mongodb:
+    image: mongo:7
+    container_name: presentia-database
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+      - ./database/init-mongo.js:/docker-entrypoint-initdb.d/init-mongo.js:ro
+    networks:
+      - presentia-network
+
+  # ── BACKEND SERVICES ──────────────────────────────────────
+  discovery-server:
+    build:
+      context: ./backend
+      dockerfile: discovery-server/Dockerfile
+    container_name: presentia-discovery
+    ports:
+      - "8761:8761"
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+    networks:
+      - presentia-network
+    restart: unless-stopped
+
+  gateway-service:
+    build:
+      context: ./backend
+      dockerfile: gateway-service/Dockerfile
+    container_name: presentia-gateway
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://presentia-discovery:8761/eureka/
+      - FRONTEND_URL=http://localhost:3000
+    depends_on:
+      - discovery-server
+    networks:
+      - presentia-network
+    restart: unless-stopped
+
+  auth-service:
+    build:
+      context: ./backend
+      dockerfile: auth-service/Dockerfile
+    container_name: presentia-auth
+    ports:
+      - "8081:8081"
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://presentia-discovery:8761/eureka/
+      - SPRING_DATA_MONGODB_URI=mongodb://presentia-database:27017/presentia_auth
+      - SECURITY_JWT_SECRET=cHJlc2VudGlhLXN1cGVyLXNlY3JldC1qd3Qtc2lnbmluZy1rZXk=
+    depends_on:
+      - discovery-server
+      - mongodb
+    networks:
+      - presentia-network
+    restart: unless-stopped
+
+  attendance-service:
+    build:
+      context: ./backend
+      dockerfile: attendance-service/Dockerfile
+    container_name: presentia-attendance
+    ports:
+      - "8082:8082"
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://presentia-discovery:8761/eureka/
+      - SPRING_DATA_MONGODB_URI=mongodb://presentia-database:27017/presentia_attendance
+      - SECURITY_JWT_SECRET=cHJlc2VudGlhLXN1cGVyLXNlY3JldC1qd3Qtc2lnbmluZy1rZXk=
+    depends_on:
+      - discovery-server
+      - mongodb
+    networks:
+      - presentia-network
+    restart: unless-stopped
+
+  geofence-service:
+    build:
+      context: ./backend
+      dockerfile: geofence-service/Dockerfile
+    container_name: presentia-geofence
+    ports:
+      - "8083:8083"
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://presentia-discovery:8761/eureka/
+      - SPRING_DATA_MONGODB_URI=mongodb://presentia-database:27017/presentia_geofence
+      - SECURITY_JWT_SECRET=cHJlc2VudGlhLXN1cGVyLXNlY3JldC1qd3Qtc2lnbmluZy1rZXk=
+    depends_on:
+      - discovery-server
+      - mongodb
+    networks:
+      - presentia-network
+    restart: unless-stopped
+
+  leave-service:
+    build:
+      context: ./backend
+      dockerfile: leave-service/Dockerfile
+    container_name: presentia-leave
+    ports:
+      - "8084:8084"
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://presentia-discovery:8761/eureka/
+      - SPRING_DATA_MONGODB_URI=mongodb://presentia-database:27017/presentia_leave
+      - SECURITY_JWT_SECRET=cHJlc2VudGlhLXN1cGVyLXNlY3JldC1qd3Qtc2lnbmluZy1rZXk=
+    depends_on:
+      - discovery-server
+      - mongodb
+    networks:
+      - presentia-network
+    restart: unless-stopped
+
+  report-service:
+    build:
+      context: ./backend
+      dockerfile: report-service/Dockerfile
+    container_name: presentia-report
+    ports:
+      - "8085:8085"
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://presentia-discovery:8761/eureka/
+      - SPRING_DATA_MONGODB_URI=mongodb://presentia-database:27017/presentia_report
+      - SECURITY_JWT_SECRET=cHJlc2VudGlhLXN1cGVyLXNlY3JldC1qd3Qtc2lnbmluZy1rZXk=
+    depends_on:
+      - discovery-server
+      - mongodb
+    networks:
+      - presentia-network
+    restart: unless-stopped
+
+  # ── FRONTEND ──────────────────────────────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: presentia-frontend
+    ports:
+      - "3000:80"
+    environment:
+      - VITE_API_BASE_URL=http://localhost:8080
+    depends_on:
+      - gateway-service
+    networks:
+      - presentia-network
+    restart: unless-stopped
+
+# ── VOLUMES ───────────────────────────────────────────────
+volumes:
+  mongo_data:
+    external: true
+    name: projectfinal-springboot_mongo_data
+
+# ── NETWORKS ──────────────────────────────────────────────
+networks:
+  presentia-network:
+    driver: bridge

@@ -1,0 +1,17 @@
+com\presentia\leave\controller\LeaveController$BulkActionResult.class
+com\presentia\leave\entity\LeaveRequest$LeaveType.class
+com\presentia\leave\repository\LeaveRequestRepository.class
+com\presentia\leave\LeaveServiceApplication.class
+com\presentia\leave\security\JwtAuthenticationFilter.class
+com\presentia\leave\controller\LeaveController.class
+com\presentia\leave\controller\LeaveController$BulkActionRequest.class
+com\presentia\leave\model\ApiResponse.class
+com\presentia\leave\controller\LeaveController$CreateLeaveRequest.class
+com\presentia\leave\entity\LeaveRequest$LeaveRequestBuilder.class
+com\presentia\leave\security\JwtService.class
+com\presentia\leave\controller\LeaveController$ActionBody.class
+com\presentia\leave\config\OpenApiConfig.class
+com\presentia\leave\config\SecurityConfig.class
+com\presentia\leave\model\ApiResponse$ApiResponseBuilder.class
+com\presentia\leave\entity\LeaveRequest$RequestStatus.class
+com\presentia\leave\entity\LeaveRequest.class

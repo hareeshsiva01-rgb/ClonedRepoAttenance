@@ -1,0 +1,12 @@
+E:\ProjectFinal-SpringBoot\backend\geofence-service\src\main\java\com\presentia\geofence\config\SecurityConfig.java
+E:\ProjectFinal-SpringBoot\backend\geofence-service\src\main\java\com\presentia\geofence\controller\GeoFenceAreaController.java
+E:\ProjectFinal-SpringBoot\backend\geofence-service\src\main\java\com\presentia\geofence\controller\InternalGeofenceController.java
+E:\ProjectFinal-SpringBoot\backend\geofence-service\src\main\java\com\presentia\geofence\controller\LocationRequestController.java
+E:\ProjectFinal-SpringBoot\backend\geofence-service\src\main\java\com\presentia\geofence\entity\GeoFenceArea.java
+E:\ProjectFinal-SpringBoot\backend\geofence-service\src\main\java\com\presentia\geofence\entity\LocationChangeRequest.java
+E:\ProjectFinal-SpringBoot\backend\geofence-service\src\main\java\com\presentia\geofence\GeofenceServiceApplication.java
+E:\ProjectFinal-SpringBoot\backend\geofence-service\src\main\java\com\presentia\geofence\model\ApiResponse.java
+E:\ProjectFinal-SpringBoot\backend\geofence-service\src\main\java\com\presentia\geofence\repository\GeoFenceAreaRepository.java
+E:\ProjectFinal-SpringBoot\backend\geofence-service\src\main\java\com\presentia\geofence\repository\LocationChangeRequestRepository.java
+E:\ProjectFinal-SpringBoot\backend\geofence-service\src\main\java\com\presentia\geofence\security\JwtAuthenticationFilter.java
+E:\ProjectFinal-SpringBoot\backend\geofence-service\src\main\java\com\presentia\geofence\security\JwtService.java

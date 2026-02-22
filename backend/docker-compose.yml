@@ -1,0 +1,119 @@
+version: "3.9"
+
+services:
+  mongodb:
+    image: mongo:7
+    container_name: presentia-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  discovery-server:
+    build:
+      context: .
+      dockerfile: discovery-server/Dockerfile
+    container_name: discovery-server
+    ports:
+      - "8761:8761"
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+
+  gateway-service:
+    build:
+      context: .
+      dockerfile: gateway-service/Dockerfile
+    container_name: gateway-service
+    ports:
+      - "9000:9000"
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://discovery-server:8761/eureka/
+    depends_on:
+      - discovery-server
+
+  auth-service:
+    build:
+      context: .
+      dockerfile: auth-service/Dockerfile
+    container_name: auth-service
+    ports:
+      - "9001:9001"
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://discovery-server:8761/eureka/
+      - SPRING_DATA_MONGODB_URI=mongodb://mongodb:27017/presentia_auth
+      - SECURITY_JWT_SECRET=cHJlc2VudGlhLXN1cGVyLXNlY3JldC1qd3Qtc2lnbmluZy1rZXk=
+    depends_on:
+      - discovery-server
+      - mongodb
+
+  attendance-service:
+    build:
+      context: .
+      dockerfile: attendance-service/Dockerfile
+    container_name: attendance-service
+    ports:
+      - "9002:9002"
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://discovery-server:8761/eureka/
+      - SPRING_DATA_MONGODB_URI=mongodb://mongodb:27017/presentia_attendance
+      - SECURITY_JWT_SECRET=cHJlc2VudGlhLXN1cGVyLXNlY3JldC1qd3Qtc2lnbmluZy1rZXk=
+    depends_on:
+      - discovery-server
+      - mongodb
+
+  geofence-service:
+    build:
+      context: .
+      dockerfile: geofence-service/Dockerfile
+    container_name: geofence-service
+    ports:
+      - "9005:9005"
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://discovery-server:8761/eureka/
+      - SPRING_DATA_MONGODB_URI=mongodb://mongodb:27017/presentia_geofence
+      - SECURITY_JWT_SECRET=cHJlc2VudGlhLXN1cGVyLXNlY3JldC1qd3Qtc2lnbmluZy1rZXk=
+    depends_on:
+      - discovery-server
+      - mongodb
+
+  leave-service:
+    build:
+      context: .
+      dockerfile: leave-service/Dockerfile
+    container_name: leave-service
+    ports:
+      - "9003:9003"
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://discovery-server:8761/eureka/
+      - SPRING_DATA_MONGODB_URI=mongodb://mongodb:27017/presentia_leave
+      - SECURITY_JWT_SECRET=cHJlc2VudGlhLXN1cGVyLXNlY3JldC1qd3Qtc2lnbmluZy1rZXk=
+    depends_on:
+      - discovery-server
+      - mongodb
+
+  report-service:
+    build:
+      context: .
+      dockerfile: report-service/Dockerfile
+    container_name: report-service
+    ports:
+      - "9004:9004"
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://discovery-server:8761/eureka/
+      - SPRING_DATA_MONGODB_URI=mongodb://mongodb:27017/presentia_report
+      - SECURITY_JWT_SECRET=cHJlc2VudGlhLXN1cGVyLXNlY3JldC1qd3Qtc2lnbmluZy1rZXk=
+    depends_on:
+      - discovery-server
+      - mongodb
+
+volumes:
+  mongo_data:
+
+

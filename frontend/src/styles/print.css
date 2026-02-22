@@ -1,0 +1,69 @@
+@media print {
+  /* Global reset for print */
+  body {
+    background-color: white !important;
+    color: black !important;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Hide non-printable elements */
+  .no-print,
+  nav,
+  aside,
+  header,
+  footer,
+  button,
+  .fixed, /* often used for toasts/modals */
+  [role="dialog"] > button /* close buttons in dialogs */
+  {
+    display: none !important;
+  }
+
+  /* Exceptions: We might want some specific buttons or headers to show, 
+     but generally hiding all 'button' elements is safe for reports. 
+     If we need a specific button to show, we can use .show-print */
+  .show-print {
+    display: block !important;
+  }
+
+  /* Layout adjustments */
+  .p-8 {
+    padding: 0 !important;
+  }
+
+  /* Cards should lose their shadows and borders for cleaner print */
+  .shadow, .shadow-lg, .shadow-md {
+    box-shadow: none !important;
+    border: 1px solid #ccc !important;
+  }
+
+  /* Ensure background colors (like badges/charts) are printed */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Grid layouts might need to simplify, but often flex/grid works okay in modern browsers.
+     Sometimes it's better to force block layout for reliable paging. */
+  
+  /* Specific class to isolate content (for modal printing) */
+  body.printing-modal > *:not([role="dialog"]) {
+    display: none !important;
+  }
+  
+  body.printing-modal [role="dialog"] {
+    position: static !important;
+    transform: none !important;
+    width: 100% !important;
+    height: auto !important;
+    max-width: none !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+  
+  body.printing-modal [role="dialog"] .no-print {
+    display: none !important;
+  }
+}

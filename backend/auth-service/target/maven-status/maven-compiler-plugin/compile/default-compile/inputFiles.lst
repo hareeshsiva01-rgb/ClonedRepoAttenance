@@ -1,0 +1,13 @@
+E:\ProjectFinal-SpringBoot\backend\auth-service\src\main\java\com\presentia\auth\AuthServiceApplication.java
+E:\ProjectFinal-SpringBoot\backend\auth-service\src\main\java\com\presentia\auth\config\DataInitializer.java
+E:\ProjectFinal-SpringBoot\backend\auth-service\src\main\java\com\presentia\auth\config\OpenApiConfig.java
+E:\ProjectFinal-SpringBoot\backend\auth-service\src\main\java\com\presentia\auth\config\SecurityConfig.java
+E:\ProjectFinal-SpringBoot\backend\auth-service\src\main\java\com\presentia\auth\controller\AuthController.java
+E:\ProjectFinal-SpringBoot\backend\auth-service\src\main\java\com\presentia\auth\entity\UserEntity.java
+E:\ProjectFinal-SpringBoot\backend\auth-service\src\main\java\com\presentia\auth\model\ApiResponse.java
+E:\ProjectFinal-SpringBoot\backend\auth-service\src\main\java\com\presentia\auth\model\dto\AuthDtos.java
+E:\ProjectFinal-SpringBoot\backend\auth-service\src\main\java\com\presentia\auth\model\Role.java
+E:\ProjectFinal-SpringBoot\backend\auth-service\src\main\java\com\presentia\auth\repository\UserRepository.java
+E:\ProjectFinal-SpringBoot\backend\auth-service\src\main\java\com\presentia\auth\security\JwtAuthenticationFilter.java
+E:\ProjectFinal-SpringBoot\backend\auth-service\src\main\java\com\presentia\auth\security\JwtService.java
+E:\ProjectFinal-SpringBoot\backend\auth-service\src\main\java\com\presentia\auth\service\CustomUserDetailsService.java

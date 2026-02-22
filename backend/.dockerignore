@@ -1,0 +1,9 @@
+# Exclude source code and build tools - we use pre-built JARs
+.git
+*.md
+**/src
+**/.mvn
+**/mvnw
+**/mvnw.cmd
+**/*.ps1
+**/node_modules
